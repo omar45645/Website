@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* ─── Light Mode ──────────────────────────────────────────── */
+:root {
+  /* Surface */
+  --bg:          #f4f4f6;
+  --surface:     #ffffff;
+  --surface-2:   #fafafa;
+  --border:      #e4e4e7;
+  --text:        #18181b;
+  --muted:       #71717a;
+  --hover:       #f4f4f5;
+
+  /* Brand */
+  --brand:       #8b1a1a;
+  --brand-hover: #a52020;
+  --brand-soft:  rgba(139, 26, 26, 0.08);
+  --navy:        #1a1a2e;
+
+  /* Status (Monday-style) */
+  --status-done:    #00c875;
+  --status-working: #fdab3d;
+  --status-stuck:   #e2445c;
+  --status-pending: #784bd1;
+  --status-info:    #0086c0;
+  --status-neutral: #c4c4c4;
+
+  /* Legacy --ao- aliases (kept for backward compat) */
+  --ao-bg:          #F4F6FA;
+  --ao-surface:     #FFFFFF;
+  --ao-card:        #FFFFFF;
+  --ao-card-hover:  #F8FAFF;
+  --ao-border:      #E4E9F2;
+  --ao-border-h:    #C8D3E8;
+  --ao-red:         #B8192D;
+  --ao-red-soft:    rgba(184, 25, 45, 0.1);
+  --ao-red-dim:     rgba(184, 25, 45, 0.06);
+  --ao-text:        #0E1829;
+  --ao-muted:       #64748B;
+  --ao-subtle:      #94A3B8;
+  --ao-shadow-card: 0 1px 3px 0 rgba(14,24,41,0.06), 0 1px 2px -1px rgba(14,24,41,0.04);
+  --ao-shadow-hover:0 8px 24px -6px rgba(184,25,45,0.18), 0 0 0 1px rgba(184,25,45,0.12);
+}
+
+/* ─── Dark Mode ───────────────────────────────────────────── */
+.dark,
+[data-theme="dark"] {
+  --bg:          #0d0d14;
+  --surface:     #13131f;
+  --surface-2:   #1a1a28;
+  --border:      #2a2a3a;
+  --text:        #f0f0f0;
+  --muted:       #8a8a9a;
+  --hover:       #1f1f30;
+
+  --brand:       #c0392b;
+  --brand-hover: #d04030;
+  --brand-soft:  rgba(192, 57, 43, 0.12);
+  --navy:        #1a1a2e;
+
+  --ao-bg:          #070B12;
+  --ao-surface:     #0C1119;
+  --ao-card:        #101620;
+  --ao-card-hover:  #141C28;
+  --ao-border:      #1C2740;
+  --ao-border-h:    #273652;
+  --ao-red:         #C41E35;
+  --ao-red-soft:    rgba(196, 30, 53, 0.15);
+  --ao-red-dim:     rgba(196, 30, 53, 0.08);
+  --ao-text:        #EEF2F8;
+  --ao-muted:       #5A6A85;
+  --ao-subtle:      #374258;
+  --ao-shadow-card: 0 1px 3px 0 rgba(0,0,0,0.4);
+  --ao-shadow-hover:0 8px 32px -8px rgba(196,30,53,0.25), 0 0 0 1px rgba(196,30,53,0.2);
+}
+
+/* ─── Base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+main { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 600;
+}
+
+code, pre, .font-mono {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+/* ─── Selection ───────────────────────────────────────────── */
+::selection { background: var(--brand-soft); color: var(--text); }
+
+/* ─── Focus ring ──────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
